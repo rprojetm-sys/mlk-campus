@@ -436,11 +436,51 @@ h1 {
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.14);
 }
 
+.video-frame.is-playing .video-play {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
 .video-frame video {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
+}
+
+.video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 8vw, 86px);
+  height: clamp(64px, 8vw, 86px);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 50%;
+  background: rgba(16, 24, 32, 0.72);
+  color: #fff;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+  transition: opacity 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.video-play:hover,
+.video-play:focus-visible {
+  background: var(--accent);
+}
+
+.video-play span {
+  width: 0;
+  height: 0;
+  margin-left: 5px;
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+  border-left: 20px solid currentColor;
 }
 
 .video-note {
@@ -831,6 +871,7 @@ dd {
   min-height: inherit;
   display: block;
   object-fit: cover;
+  object-position: center;
 }
 
 .media-caption {
@@ -1435,6 +1476,10 @@ details p {
 }
 
 @media (max-width: 680px) {
+  body {
+    padding-bottom: 68px;
+  }
+
   .site-header {
     width: calc(100% - 16px);
     margin-top: 8px;
@@ -1446,25 +1491,29 @@ details p {
 
   .hero-content {
     width: calc(100% - 32px);
-    padding-top: 128px;
-    padding-bottom: 180px;
+    padding-top: 98px;
+    padding-bottom: 132px;
   }
 
   .hero-image {
-    object-position: 68% center;
+    object-position: 58% center;
   }
 
   h1 {
-    font-size: clamp(34px, 10vw, 46px);
+    font-size: clamp(31px, 9vw, 40px);
+    line-height: 1.05;
   }
 
   .hero-copy {
-    font-size: 16px;
+    margin-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.5;
   }
 
   .hero-panel {
-    bottom: 28px;
-    width: min(276px, calc(100% - 32px));
+    bottom: 18px;
+    width: min(250px, calc(100% - 32px));
+    padding: 12px;
   }
 
   .hero-actions,
@@ -1474,37 +1523,72 @@ details p {
   }
 
   .sticky-cta {
-    top: 70px;
-    grid-template-columns: 1fr;
+    position: fixed;
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    right: auto;
+    width: calc(100% - 20px);
+    margin: 0;
+    grid-template-columns: 1fr 1fr 1fr;
+    overflow: hidden;
+    border-radius: 999px;
+    box-shadow: 0 14px 34px rgba(16, 24, 32, 0.16);
   }
 
   .sticky-cta a {
-    min-height: 48px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+    min-height: 42px;
+    padding: 0 8px;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
   }
 
   .section {
-    padding: 72px 16px;
+    padding: 54px 16px;
   }
 
   .hero {
     width: calc(100% - 20px);
-    margin-top: 82px;
-    border-radius: 28px;
+    min-height: 660px;
+    margin-top: 78px;
+    border-radius: 24px;
   }
 
   .video-feature {
-    padding: 44px 16px 70px;
+    padding: 50px 16px;
   }
 
   .video-frame {
-    border-radius: 22px;
+    border-radius: 18px;
+  }
+
+  .video-play {
+    width: 62px;
+    height: 62px;
+  }
+
+  .video-play span {
+    border-top-width: 10px;
+    border-bottom-width: 10px;
+    border-left-width: 16px;
   }
 
   .section-heading h2,
   .split-section h2 {
-    font-size: clamp(24px, 7vw, 32px);
+    font-size: clamp(23px, 6.6vw, 30px);
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .section-heading p:not(.eyebrow),
+  .video-context p:not(.eyebrow) {
+    font-size: 16px;
+    line-height: 1.55;
   }
 
   .metrics-grid,
@@ -1520,6 +1604,10 @@ details p {
     grid-template-columns: 1fr;
   }
 
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .metrics-grid article,
   .timeline li {
     min-height: 96px;
@@ -1527,12 +1615,13 @@ details p {
   }
 
   .metrics-grid {
-    gap: 0;
+    gap: 10px;
   }
 
   .metrics-grid article {
-    border-bottom: 1px solid var(--line);
-    background: transparent;
+    min-height: 92px;
+    border-bottom: 0;
+    background: rgba(255, 255, 255, 0.08);
   }
 
   .metrics-grid article:last-child {
@@ -1544,7 +1633,7 @@ details p {
   }
 
   .career-card {
-    min-height: 610px;
+    min-height: 540px;
   }
 
   .career-card img {
@@ -1568,28 +1657,67 @@ details p {
   }
 
   .section-media-card {
-    min-height: 650px;
-    border-radius: 28px;
+    display: grid;
+    min-height: 0;
+    border: 1px solid rgba(16, 24, 32, 0.12);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 18px 42px rgba(16, 24, 32, 0.08);
+  }
+
+  .section-media-card::after {
+    inset: 0 0 auto;
+    height: 310px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.06));
+    pointer-events: none;
+  }
+
+  .section-media-card img {
+    height: 310px;
+    min-height: 0;
+    object-position: center;
   }
 
   .media-caption {
     left: 24px;
     right: 24px;
     top: 24px;
+    width: auto;
+    gap: 12px;
   }
 
   .media-caption strong {
-    font-size: clamp(24px, 7vw, 32px);
+    font-size: clamp(22px, 6.4vw, 28px);
   }
 
   .floating-accordion {
-    width: calc(100% - 28px);
-    margin: 240px 14px 14px;
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid rgba(16, 24, 32, 0.1);
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .floating-accordion summary {
+    min-height: 54px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+
+  .floating-accordion p {
+    margin: -2px 16px 16px;
+    font-size: 14px;
   }
 
   .why-grid article,
   .partner-grid article {
-    min-height: 220px;
+    min-height: 170px;
   }
 
   .conversion-card {
@@ -1597,7 +1725,7 @@ details p {
   }
 
   .conversion-lane {
-    min-height: 280px;
+    min-height: 230px;
     padding: 22px;
   }
 
@@ -1606,8 +1734,8 @@ details p {
   }
 
   .launch-card-main {
-    min-height: 360px;
-    border-radius: 28px;
+    min-height: 300px;
+    border-radius: 22px;
   }
 
   .launch-card h3 {

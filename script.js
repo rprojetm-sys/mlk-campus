@@ -120,6 +120,32 @@ function initExclusiveAccordions() {
   });
 }
 
+function initVideoPlayers() {
+  document.querySelectorAll("[data-video-frame]").forEach((frame) => {
+    const video = frame.querySelector("[data-main-video]");
+    const play = frame.querySelector("[data-video-play]");
+    if (!video || !play) return;
+
+    video.controls = false;
+
+    play.addEventListener("click", async () => {
+      video.controls = true;
+      frame.classList.add("is-playing");
+      try {
+        await video.play();
+      } catch {
+        frame.classList.remove("is-playing");
+        video.controls = false;
+      }
+    });
+
+    video.addEventListener("play", () => {
+      video.controls = true;
+      frame.classList.add("is-playing");
+    });
+  });
+}
+
 const revealTargets = document.querySelectorAll(
   ".section-heading, .video-context, .video-shell, .metrics-grid article, .career-card, .section-media-card, .why-grid article, .timeline li, .conversion-card, .partner-grid article, .news-grid article, details"
 );
@@ -281,3 +307,4 @@ loadCmsData()
 initDomainFilters();
 initCarousel();
 initExclusiveAccordions();
+initVideoPlayers();

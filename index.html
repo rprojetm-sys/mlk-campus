@@ -112,10 +112,13 @@
           </div>
         </div>
         <div class="video-shell">
-          <div class="video-frame" aria-label="Lecteur vidéo MLK Campus">
-            <video controls playsinline preload="metadata" poster="assets/mlk-campus-poster.jpg">
+          <div class="video-frame" aria-label="Lecteur vidéo MLK Campus" data-video-frame>
+            <video playsinline preload="metadata" poster="assets/mlk-campus-poster.jpg" data-main-video>
               <source src="assets/mlk-campus-film-complet.mp4" type="video/mp4">
             </video>
+            <button class="video-play" type="button" aria-label="Lancer la vidéo" data-video-play>
+              <span></span>
+            </button>
           </div>
         </div>
       </section>
