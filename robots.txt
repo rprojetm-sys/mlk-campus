@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mlk-campus.fr/sitemap.xml
+LLMS: https://mlk-campus.fr/llms.txt
